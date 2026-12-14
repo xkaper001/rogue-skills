@@ -49,7 +49,9 @@ test("plugin kinds: tool plugins need tools, standalone ones must not have them,
   expect(msg("web-methodology")).toContain("only passive standalone plugins");
   expect(msg("whatweb")).toContain("kind must be one of");
   const idx = registryIndex(loadConfig(), loadPlugins());
-  expect(idx.plugins.map((p) => [p.name, p.kind, p.autoInstall])).toEqual([["burp", "tool", false], ["core", "standalone", true], ["ffuf", "tool", false], ["nikto", "tool", false], ["nmap", "tool", false], ["nuclei", "tool", false], ["privilege-escalation", "standalone", false], ["reporting", "standalone", false], ["sqlmap", "tool", false], ["tshark", "tool", false], ["web-methodology", "standalone", false], ["whatweb", "tool", false]]);
+  expect(idx.plugins.map((p) => [p.name, p.kind, p.autoInstall])).toEqual([["burp", "tool", false], ["core", "standalone", true], ["ffuf", "tool", false], ["ghidra", "tool", false], ["nikto", "tool", false], ["nmap", "tool", false], ["nuclei", "tool", false], ["privilege-escalation", "standalone", false], ["reporting", "standalone", false], ["sqlmap", "tool", false], ["tshark", "tool", false], ["web-methodology", "standalone", false], ["whatweb", "tool", false]]);
+  // Tool plugins that pair with a Sandy MCP preset install when that server is added.
+  expect(Object.fromEntries(idx.plugins.filter((p) => p.mcp?.length).map((p) => [p.name, p.mcp]))).toEqual({ burp: ["burp"], ghidra: ["ghidra"] });
 });
 
 test("a valid new skill passes", () => {

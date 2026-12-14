@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ghidra",
+  "version": "0.1.0",
+  "description": "Reverse engineer binaries with Ghidra through the GhidraMCP plugin. Triage a program into cited leads (attack surface, secrets, unsafe parsing, auth and crypto), and keep the Ghidra project annotated as you go. Everything works on a binary the operator already has; nothing reaches a target.",
+  "author": {
+    "name": "Sandy maintainers",
+    "url": "https://github.com/xkaper001/sandy-skills"
+  },
+  "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/ghidra/",
+  "repository": "https://github.com/xkaper001/sandy-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "ghidra",
+    "reverse-engineering",
+    "decompiler",
+    "binary",
+    "firmware",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ghidra",
+        "shortDescription": "Reverse engineer binaries with Ghidra through the GhidraMCP plugin. Triage a program into cited leads (attack surface, secrets, unsafe parsing, auth and crypto), and keep the Ghidra project annotated as you go. Everything works on a binary the operator already has; nothing reaches a target.",
+        "category": "reversing"
+      }
+    }
+  }
+}

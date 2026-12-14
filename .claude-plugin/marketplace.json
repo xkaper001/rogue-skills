@@ -99,6 +99,41 @@
       }
     },
     {
+      "name": "ghidra",
+      "source": "./plugins/ghidra",
+      "displayName": "Ghidra",
+      "description": "Reverse engineer binaries with Ghidra through the GhidraMCP plugin. Triage a program into cited leads (attack surface, secrets, unsafe parsing, auth and crypto), and keep the Ghidra project annotated as you go. Everything works on a binary the operator already has; nothing reaches a target.",
+      "version": "0.1.0",
+      "category": "reversing",
+      "tags": [
+        "tool-skills",
+        "ghidra",
+        "reverse-engineering",
+        "decompiler",
+        "binary",
+        "firmware",
+        "mcp"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/ghidra/",
+      "metadata": {
+        "sandy": {
+          "kind": "tool",
+          "risk": "passive",
+          "tools": [
+            {
+              "id": "ghidra",
+              "bin": "ghidra"
+            }
+          ],
+          "minSandy": ">=0.4.7",
+          "mcp": [
+            "ghidra"
+          ]
+        }
+      }
+    },
+    {
       "name": "nikto",
       "source": "./plugins/nikto",
       "displayName": "Nikto",

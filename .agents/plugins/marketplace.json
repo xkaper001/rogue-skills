@@ -41,6 +41,18 @@
       "category": "web"
     },
     {
+      "name": "ghidra",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ghidra"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "reversing"
+    },
+    {
       "name": "nikto",
       "source": {
         "source": "local",

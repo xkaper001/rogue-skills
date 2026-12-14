@@ -1,0 +1,14 @@
+name: ghidra
+displayName: Ghidra
+version: 0.1.0
+description: Reverse engineer binaries with Ghidra through the GhidraMCP plugin. Triage a program into cited leads (attack surface, secrets, unsafe parsing, auth and crypto), and keep the Ghidra project annotated as you go. Everything works on a binary the operator already has; nothing reaches a target.
+kind: tool
+category: reversing
+keywords: [ghidra, reverse-engineering, decompiler, binary, firmware, mcp]
+tools:
+  - id: ghidra
+    bin: ghidra
+mcp: [ghidra]
+risk: passive
+sandy: ">=0.4.7"
+license: Apache-2.0
