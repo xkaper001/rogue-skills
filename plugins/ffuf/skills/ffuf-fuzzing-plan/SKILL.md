@@ -3,9 +3,9 @@ name: ffuf-fuzzing-plan
 description: "Turn a scoped web target into a tuned ffuf command: choose the fuzzing mode, wordlist, matchers and filters, and set rate limits. Use before running ffuf."
 license: Apache-2.0
 metadata:
-  sandy.plugin: ffuf
-  sandy.risk: active
-  sandy.tools: ffuf
+  rogue.plugin: ffuf
+  rogue.risk: active
+  rogue.tools: ffuf
 ---
 
 # ffuf fuzzing plan

@@ -1,5 +1,5 @@
 name: core
-displayName: Sandy Core
+displayName: Rogue Core
 version: 0.1.0
 description: Tool-agnostic skills for authorised engagements. Scope checks before any target-facing step, cited review of saved evidence, and finding write-ups.
 kind: standalone
@@ -8,5 +8,5 @@ category: workflow
 keywords: [pentest, scope, evidence, reporting]
 tools: []
 risk: passive
-sandy: ">=0.2.0"
+rogue: ">=0.2.0"
 license: Apache-2.0

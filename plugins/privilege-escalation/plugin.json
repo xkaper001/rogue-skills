@@ -4,11 +4,11 @@
   "version": "0.1.0",
   "description": "A scoped Linux privilege-escalation methodology: plan host enumeration and triage the results into ranked, evidence-backed escalation leads.",
   "author": {
-    "name": "Sandy maintainers",
-    "url": "https://github.com/xkaper001/sandy-skills"
+    "name": "Rogue maintainers",
+    "url": "https://github.com/xkaper001/rogue-skills"
   },
-  "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/privilege-escalation/",
-  "repository": "https://github.com/xkaper001/sandy-skills",
+  "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/privilege-escalation/",
+  "repository": "https://github.com/xkaper001/rogue-skills",
   "license": "Apache-2.0",
   "keywords": [
     "privesc",

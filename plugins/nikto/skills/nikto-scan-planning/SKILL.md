@@ -3,9 +3,9 @@ name: nikto-scan-planning
 description: "Turn a scoped web target into a tuned Nikto command: pick the right tuning options, format saved output, and set rate and TLS flags. Use before running Nikto against an authorised host."
 license: Apache-2.0
 metadata:
-  sandy.plugin: nikto
-  sandy.risk: active
-  sandy.tools: nikto
+  rogue.plugin: nikto
+  rogue.risk: active
+  rogue.tools: nikto
 ---
 
 # Nikto scan planning

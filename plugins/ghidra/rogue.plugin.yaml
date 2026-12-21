@@ -10,5 +10,5 @@ tools:
     bin: ghidra
 mcp: [ghidra]
 risk: passive
-sandy: ">=0.4.7"
+rogue: ">=0.4.7"
 license: Apache-2.0

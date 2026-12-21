@@ -10,5 +10,5 @@ tools:
     bin: nikto
     versions: ">=2.1"
 risk: active
-sandy: ">=0.2.0"
+rogue: ">=0.2.0"
 license: Apache-2.0

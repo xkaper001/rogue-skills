@@ -3,9 +3,9 @@ name: nuclei-results-triage
 description: "Read saved Nuclei JSONL output, de-duplicate by template and host, and rank matches into verified leads with severity and citations. Use when the operator has Nuclei results."
 license: Apache-2.0
 metadata:
-  sandy.plugin: nuclei
-  sandy.risk: passive
-  sandy.tools: nuclei
+  rogue.plugin: nuclei
+  rogue.risk: passive
+  rogue.tools: nuclei
 ---
 
 # Nuclei results triage

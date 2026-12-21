@@ -1,11 +1,11 @@
-Sandy Skills: attribution notice
+Rogue Skills: attribution notice
 
 The nikto, nuclei, ffuf, sqlmap, tshark and privilege-escalation plugins were
-written from scratch, in Sandy's own words and format. The choice and scope of
+written from scratch, in Rogue's own words and format. The choice and scope of
 these skills were inspired by:
 
   SecOpsAgentKit: https://github.com/AgentSecOps/SecOpsAgentKit
   (its documentation is licensed CC-BY-SA 4.0)
 
-No text was copied from that project. Sandy's skill content is licensed under
-Apache-2.0, as recorded in each plugin's sandy.plugin.yaml.
+No text was copied from that project. Rogue's skill content is licensed under
+Apache-2.0, as recorded in each plugin's rogue.plugin.yaml.

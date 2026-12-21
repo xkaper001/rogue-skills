@@ -1,17 +1,17 @@
 # Registry-wide settings. The build reads this file; nothing else is hand-maintained at the root.
-marketplace: sandy                       # users type nmap@sandy in Claude Code and Codex
-displayName: Sandy Skills
+marketplace: rogue                       # users type nmap@rogue in Claude Code and Codex
+displayName: Rogue Skills
 description: Maintainer-curated skills for authorised penetration testing, one plugin per tool.
 owner:
-  name: Sandy maintainers
-  url: https://github.com/xkaper001/sandy-skills
-repo: xkaper001/sandy-skills
+  name: Rogue maintainers
+  url: https://github.com/xkaper001/rogue-skills
+repo: xkaper001/rogue-skills
 # Public skills website, served by the Cloudflare Worker below on its workers.dev address
 # (https://<worker>.<account-subdomain>.workers.dev). The signed index is at <siteUrl>/index.json.
-siteUrl: https://sandy-skills.xkaper.workers.dev
+siteUrl: https://rogue-skills.xkaper.workers.dev
 # Cloudflare Worker (static assets only) that serves the website and the index.
 # Its name is the first part of the workers.dev hostname in siteUrl.
 cloudflare:
-  worker: sandy-skills
-# Where Sandy downloads skill files from, at each plugin's release tag.
-rawBase: https://raw.githubusercontent.com/xkaper001/sandy-skills
+  worker: rogue-skills
+# Where Rogue downloads skill files from, at each plugin's release tag.
+rawBase: https://raw.githubusercontent.com/xkaper001/rogue-skills

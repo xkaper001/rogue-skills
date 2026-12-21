@@ -4,9 +4,9 @@ description: Choose Nmap Scripting Engine (NSE) scripts by risk category for a s
 license: Apache-2.0
 compatibility: Requires Nmap 7.80 or later on the operator's tools host.
 metadata:
-  sandy.plugin: nmap
-  sandy.risk: active
-  sandy.tools: nmap
+  rogue.plugin: nmap
+  rogue.risk: active
+  rogue.tools: nmap
 ---
 
 # NSE script selection

@@ -3,9 +3,9 @@ name: scope-check
 description: Check a proposed target, command or test step against the engagement's approved scope and exclusions before anything is sent. Use before any target-facing suggestion, when the operator asks "is this in scope?", or when evidence mentions a new domain, subdomain or IP.
 license: Apache-2.0
 metadata:
-  sandy.plugin: core
-  sandy.risk: passive
-  sandy.tools: ""
+  rogue.plugin: core
+  rogue.risk: passive
+  rogue.tools: ""
 ---
 
 # Scope check
@@ -22,7 +22,7 @@ Use this skill only for targets the operator is authorised to test, inside the a
 
 ## Steps
 
-1. Get the current scope. In Sandy, call `sandy_case_summary`. Elsewhere, ask the operator for the scope document or rules of engagement and quote the lines you rely on.
+1. Get the current scope. In Rogue, call `rogue_case_summary`. Elsewhere, ask the operator for the scope document or rules of engagement and quote the lines you rely on.
 2. List every asset the step would touch. A URL touches its host. A hostname touches every IP it resolves to. A CIDR touches every address in it. Redirects and third-party assets (CDNs, SSO providers, SaaS) count as separate assets.
 3. Check each asset against the scope rules:
    - An exclusion always wins over an inclusion.

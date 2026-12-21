@@ -3,9 +3,9 @@ name: nuclei-template-selection
 description: "Choose which Nuclei templates and tags to run against a scoped target by risk and relevance, and build a command that saves cited output. Use before running Nuclei."
 license: Apache-2.0
 metadata:
-  sandy.plugin: nuclei
-  sandy.risk: active
-  sandy.tools: nuclei
+  rogue.plugin: nuclei
+  rogue.risk: active
+  rogue.tools: nuclei
 ---
 
 # Nuclei template selection

@@ -4,9 +4,9 @@ description: Plan a WhatWeb run against an approved web target at the right aggr
 license: Apache-2.0
 compatibility: Requires WhatWeb 0.5 or later on the operator's tools host.
 metadata:
-  sandy.plugin: whatweb
-  sandy.risk: active
-  sandy.tools: whatweb
+  rogue.plugin: whatweb
+  rogue.risk: active
+  rogue.tools: whatweb
 ---
 
 # WhatWeb fingerprinting

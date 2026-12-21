@@ -12,4 +12,4 @@ Open a private report with GitHub's "Report a vulnerability" button on this repo
 
 ## Signing key
 
-The registry index (`<siteUrl>/index.json`) is signed with Ed25519 in CI. The private key lives only in the `SANDY_INDEX_SIGNING_KEY` secret of the protected `release` environment. If it is ever exposed, we rotate it: Sandy accepts a list of pinned keys, so a new key ships in a Sandy release before the old one is removed.
+The registry index (`<siteUrl>/index.json`) is signed with Ed25519 in CI. The private key lives only in the `ROGUE_INDEX_SIGNING_KEY` secret of the protected `release` environment. If it is ever exposed, we rotate it: Rogue accepts a list of pinned keys, so a new key ships in a Rogue release before the old one is removed.

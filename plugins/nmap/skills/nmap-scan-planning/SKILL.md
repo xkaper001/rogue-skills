@@ -4,9 +4,9 @@ description: Plan a scoped Nmap run (host discovery, port selection, service det
 license: Apache-2.0
 compatibility: Requires Nmap 7.80 or later on the operator's tools host.
 metadata:
-  sandy.plugin: nmap
-  sandy.risk: active
-  sandy.tools: nmap
+  rogue.plugin: nmap
+  rogue.risk: active
+  rogue.tools: nmap
 ---
 
 # Nmap scan planning
@@ -25,7 +25,7 @@ Use this skill only for targets the operator is authorised to test, inside the a
    - *Has it changed?* repeat the earlier run's exact options against the same targets so the comparison is fair.
 3. **Choose the scan type.** `-sS` (SYN) needs root; `-sT` (connect) does not and is noisier in logs. UDP (`-sU`) is slow: limit it to named ports such as 53, 123, 161, 500.
 4. **Respect the environment.** Default timing is `-T3`. Use `-T2` or `--max-rate` for fragile or production systems, and note any testing window. Avoid `-T5` and `--min-rate` above what the client agreed.
-5. **Always save XML** with `-oX`, using a name that says target, scope and date, plus `-oN` if a human-readable copy helps. Sandy imports the XML with `/import`.
+5. **Always save XML** with `-oX`, using a name that says target, scope and date, plus `-oN` if a human-readable copy helps. Rogue imports the XML with `/import`.
 6. **Leave scripts out** unless there is a reason. If you need NSE, use the nmap-nse-selection skill to pick safe categories.
 
 ## Example

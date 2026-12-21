@@ -1,10 +1,10 @@
 #!/usr/bin/env bun
-// Ed25519 signing for the Sandy registry index.
+// Ed25519 signing for the Rogue registry index.
 //   bun tools/sign.ts keygen <dir>         write signing.key (keep secret) and signing.pub
-//   bun tools/sign.ts sign <index.json>    sign with $SANDY_INDEX_SIGNING_KEY (PEM), writes <index.json>.sig
+//   bun tools/sign.ts sign <index.json>    sign with $ROGUE_INDEX_SIGNING_KEY (PEM), writes <index.json>.sig
 //   bun tools/sign.ts verify <index.json> <pub-file-or-base64>
 // The signature file is JSON: { keyId, sig } where sig is base64 over the exact index bytes.
-// Sandy pins the public key (base64 SPKI DER) and refuses an index that does not verify.
+// Rogue pins the public key (base64 SPKI DER) and refuses an index that does not verify.
 import { createPrivateKey, createPublicKey, generateKeyPairSync, sign, verify, createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -34,10 +34,10 @@ if (import.meta.main) {
     writeFileSync(join(dir, "signing.key"), k.privateKey.export({ type: "pkcs8", format: "pem" }) as string, { mode: 0o600 });
     const pub = k.publicKey.export({ type: "spki", format: "der" }).toString("base64");
     writeFileSync(join(dir, "signing.pub"), pub + "\n");
-    console.log(`Public key (pin this in Sandy's src/core/registry.ts TRUSTED_KEYS):\n${pub}\nkeyId ${keyId(pub)}\n\nStore signing.key as the GitHub Actions secret SANDY_INDEX_SIGNING_KEY, then delete the local copy.`);
+    console.log(`Public key (pin this in Rogue's src/core/registry.ts TRUSTED_KEYS):\n${pub}\nkeyId ${keyId(pub)}\n\nStore signing.key as the GitHub Actions secret ROGUE_INDEX_SIGNING_KEY, then delete the local copy.`);
   } else if (cmd === "sign") {
-    const pem = process.env.SANDY_INDEX_SIGNING_KEY;
-    if (!pem) { console.error("SANDY_INDEX_SIGNING_KEY is not set"); process.exit(1); }
+    const pem = process.env.ROGUE_INDEX_SIGNING_KEY;
+    if (!pem) { console.error("ROGUE_INDEX_SIGNING_KEY is not set"); process.exit(1); }
     const sig = signIndex(readFileSync(a!), pem);
     writeFileSync(`${a}.sig`, JSON.stringify(sig) + "\n");
     console.log(`signed ${a} with key ${sig.keyId}`);

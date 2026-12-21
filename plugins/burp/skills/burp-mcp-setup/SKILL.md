@@ -1,11 +1,11 @@
 ---
 name: burp-mcp-setup
-description: "Connect Burp Suite to an assistant through PortSwigger's official MCP Server extension: install it, check the address, choose safe approval settings, and connect from Sandy, Claude Code or Codex. Use when the operator wants the assistant to read Burp history or send requests through Burp, or Burp's MCP tools are missing or failing."
+description: "Connect Burp Suite to an assistant through PortSwigger's official MCP Server extension: install it, check the address, choose safe approval settings, and connect from Rogue, Claude Code or Codex. Use when the operator wants the assistant to read Burp history or send requests through Burp, or Burp's MCP tools are missing or failing."
 license: Apache-2.0
 metadata:
-  sandy.plugin: burp
-  sandy.risk: passive
-  sandy.tools: burpsuite
+  rogue.plugin: burp
+  rogue.risk: passive
+  rogue.tools: burpsuite
 ---
 
 # Burp MCP setup
@@ -25,7 +25,7 @@ The extension serves Streamable HTTP at `http://127.0.0.1:9876/mcp` and the olde
 
 ## Connect
 
-- **Sandy:** run `/mcp`, choose **Add Burp Suite…**, then **Use in this workspace**. Sandy labels each Burp tool passive, active or intrusive. Intrusive tools (Intruder, config changes, the task engine) stay off until the workspace allows them. Pick a permission mode with Shift+Tab: Confirm asks before each request.
+- **Rogue:** run `/mcp`, choose **Add Burp Suite…**, then **Use in this workspace**. Rogue labels each Burp tool passive, active or intrusive. Intrusive tools (Intruder, config changes, the task engine) stay off until the workspace allows them. Pick a permission mode with Shift+Tab: Confirm asks before each request.
 - **Claude Code:** add an HTTP MCP server pointing at `http://127.0.0.1:9876/mcp`, for example `claude mcp add --transport http burp http://127.0.0.1:9876/mcp`.
 - **Other clients:** use the Streamable HTTP URL if supported, otherwise the SSE URL or the stdio proxy jar.
 

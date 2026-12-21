@@ -1,10 +1,10 @@
-# Sandy Skills
+# Rogue Skills
 
-Maintainer-curated skills for **authorised** penetration testing, one plugin per tool. Every skill is a standard [Agent Skills](https://agentskills.io/specification) folder (`SKILL.md`), so the same commit installs in Sandy, Claude Code, Codex, and any agent `npx skills` supports.
+Maintainer-curated skills for **authorised** penetration testing, one plugin per tool. Every skill is a standard [Agent Skills](https://agentskills.io/specification) folder (`SKILL.md`), so the same commit installs in Rogue, Claude Code, Codex, and any agent `npx skills` supports.
 
 There are two kinds of plugin:
 
-- **Tool skills** (`kind: tool`) are mapped to a tool. Sandy installs them automatically when it detects that tool on the tools host.
+- **Tool skills** (`kind: tool`) are mapped to a tool. Rogue installs them automatically when it detects that tool on the tools host.
 - **Standalone skills** (`kind: standalone`) are workflows, methodology and reporting, not tied to a tool. Users install the ones they want; a passive standalone plugin can set `autoInstall: true` to be installed for everyone (only `core` does).
 
 | Plugin | Kind | Risk | Tools | Skills |
@@ -20,42 +20,42 @@ There are two kinds of plugin:
 | `ffuf` | tool | active | ffuf ≥ 2.0 | ffuf-fuzzing-plan, ffuf-results-triage |
 | `sqlmap` | tool | intrusive (installs off) | sqlmap ≥ 1.6 | sqlmap-injection-testing, sqlmap-results-triage |
 | `tshark` | tool | passive | tshark ≥ 3.6 | tshark-capture-plan, tshark-traffic-triage |
-| `burp` | tool, pairs with Sandy's `burp` MCP server | active | burpsuite | burp-mcp-setup, burp-history-triage, burp-request-testing |
+| `burp` | tool, pairs with Rogue's `burp` MCP server | active | burpsuite | burp-mcp-setup, burp-history-triage, burp-request-testing |
 
 Several offsec plugins were written from scratch with SecOpsAgentKit as inspiration; see [NOTICE](NOTICE).
 
 ## Install
 
 ```bash
-# Sandy: tool skills install automatically for every tool it detects; standalone ones with `i` in /skills.
+# Rogue: tool skills install automatically for every tool it detects; standalone ones with `i` in /skills.
 
 # Any agent, through the open skills CLI
-npx skills add xkaper001/sandy-skills                         # pick interactively
-npx skills add xkaper001/sandy-skills --skill nmap-xml-triage -a claude-code
+npx skills add xkaper001/rogue-skills                         # pick interactively
+npx skills add xkaper001/rogue-skills --skill nmap-xml-triage -a claude-code
 
 # Claude Code
-/plugin marketplace add xkaper001/sandy-skills
-/plugin install nmap@sandy
+/plugin marketplace add xkaper001/rogue-skills
+/plugin install nmap@rogue
 
 # Codex
-codex plugin marketplace add xkaper001/sandy-skills
-codex plugin add nmap@sandy
+codex plugin marketplace add xkaper001/rogue-skills
+codex plugin add nmap@rogue
 ```
 
-Browse everything at the skills website (`siteUrl` in `sandy.registry.yaml`, the Worker's `workers.dev` address).
+Browse everything at the skills website (`siteUrl` in `rogue.registry.yaml`, the Worker's `workers.dev` address).
 
 ## Layout
 
 ```
-sandy.registry.yaml                 marketplace name, repo, website URL   (hand-written)
-plugins/<tool>/sandy.plugin.yaml    plugin version, tools, risk          (hand-written)
+rogue.registry.yaml                 marketplace name, repo, website URL   (hand-written)
+plugins/<tool>/rogue.plugin.yaml    plugin version, tools, risk          (hand-written)
 plugins/<tool>/skills/<skill>/      SKILL.md + references/               (hand-written)
 
 .claude-plugin/marketplace.json     Claude Code + npx skills             (generated)
 .agents/plugins/marketplace.json    Codex                                (generated)
 plugins/<tool>/plugin.json          portable / Codex manifest            (generated)
 plugins/<tool>/.claude-plugin/plugin.json   Claude Code manifest         (generated)
-dist/index.json(.sig)               signed Sandy registry index          (release only)
+dist/index.json(.sig)               signed Rogue registry index          (release only)
 dist/site/                          website, serves index.json too       (release only)
 wrangler.jsonc                      Cloudflare Worker config             (generated)
 ```
@@ -63,14 +63,14 @@ wrangler.jsonc                      Cloudflare Worker config             (genera
 ## Adding or changing a skill
 
 1. Create `plugins/<tool>/skills/<skill-name>/SKILL.md`. The folder name is the skill name: lowercase, digits and single hyphens.
-2. Frontmatter needs `name`, `description` (say what it does **and** "Use when …"), `license`, and `metadata` with `sandy.plugin`, `sandy.risk` (`passive`, `active` or `intrusive`) and `sandy.tools`.
+2. Frontmatter needs `name`, `description` (say what it does **and** "Use when …"), `license`, and `metadata` with `rogue.plugin`, `rogue.risk` (`passive`, `active` or `intrusive`) and `rogue.tools`.
 3. Start the body with the standard `## Authorised use` section (copy it from any skill; `tools/lint.ts` holds the canonical text).
-4. Bump `version` in the plugin's `sandy.plugin.yaml` (patch for wording, minor for new skills, major for renames/removals).
+4. Bump `version` in the plugin's `rogue.plugin.yaml` (patch for wording, minor for new skills, major for renames/removals).
 5. Run `bun run build && bun run lint && bun test`, and commit the generated files.
 
-Tool reached over MCP? Add `mcp: [<preset>]` to a tool plugin, where `<preset>` is a Sandy MCP preset id (today: `burp`). Sandy then installs the plugin when the operator adds that server in `/mcp`, as well as when the tool's binary is detected. Skills should name the MCP tools they use and say which ones send traffic.
+Tool reached over MCP? Add `mcp: [<preset>]` to a tool plugin, where `<preset>` is a Rogue MCP preset id (today: `burp`). Rogue then installs the plugin when the operator adds that server in `/mcp`, as well as when the tool's binary is detected. Skills should name the MCP tools they use and say which ones send traffic.
 
-New tool? Copy `plugins/whatweb/` (`kind: tool`), change `sandy.plugin.yaml`, and make sure the tool `id` matches Sandy's catalog id so Sandy can map it to the host inventory. New workflow or methodology? Copy `plugins/reporting/` (`kind: standalone`, `tools: []`).
+New tool? Copy `plugins/whatweb/` (`kind: tool`), change `rogue.plugin.yaml`, and make sure the tool `id` matches Rogue's catalog id so Rogue can map it to the host inventory. New workflow or methodology? Copy `plugins/reporting/` (`kind: standalone`, `tools: []`).
 
 ## Content rules (enforced by `tools/lint.ts`)
 
@@ -87,23 +87,23 @@ On every push to `main`, `.github/workflows/release.yml`:
 
 1. tags each plugin version that has no tag yet (`nmap@0.2.0`),
 2. builds `dist/index.json`, listing every file with its SHA-256 and the tag it is served from,
-3. signs it with Ed25519 (`SANDY_INDEX_SIGNING_KEY`, held in the protected `release` environment) and adds a GitHub artifact attestation,
+3. signs it with Ed25519 (`ROGUE_INDEX_SIGNING_KEY`, held in the protected `release` environment) and adds a GitHub artifact attestation,
 4. builds the website and deploys it to Cloudflare (a Worker with static assets, no server code), with `index.json` and `index.json.sig` at the site root.
 
-Sandy verifies the signature against a pinned public key, then checks each downloaded file's hash.
+Rogue verifies the signature against a pinned public key, then checks each downloaded file's hash.
 
 ### One-time setup
 
 ```bash
-bun tools/sign.ts keygen ./keys     # prints the public key to pin in Sandy
-# store keys/signing.key as the SANDY_INDEX_SIGNING_KEY secret in the "release" environment, then delete it
+bun tools/sign.ts keygen ./keys     # prints the public key to pin in Rogue
+# store keys/signing.key as the ROGUE_INDEX_SIGNING_KEY secret in the "release" environment, then delete it
 ```
 
-`siteUrl` in `sandy.registry.yaml` is the Worker's workers.dev address (https://sandy-skills.xkaper.workers.dev). If it ever changes, edit it there and run `bun run build`.
+`siteUrl` in `rogue.registry.yaml` is the Worker's workers.dev address (https://rogue-skills.xkaper.workers.dev). If it ever changes, edit it there and run `bun run build`.
 
 ## Hosting on Cloudflare
 
-The website and the signed index are served by a Cloudflare Worker with static assets only, on its `workers.dev` address (`https://sandy-skills.<account-subdomain>.workers.dev`). That's Cloudflare's recommended setup for new static sites, and it has no server code and no custom domain or DNS. `wrangler.jsonc` is generated from `sandy.registry.yaml`; the build checks that `siteUrl` is the Worker's own `workers.dev` address.
+The website and the signed index are served by a Cloudflare Worker with static assets only, on its `workers.dev` address (`https://rogue-skills.<account-subdomain>.workers.dev`). That's Cloudflare's recommended setup for new static sites, and it has no server code and no custom domain or DNS. `wrangler.jsonc` is generated from `rogue.registry.yaml`; the build checks that `siteUrl` is the Worker's own `workers.dev` address.
 
 `dist/site/_headers` (generated by `tools/site.ts`) sets:
 
@@ -117,12 +117,12 @@ Pages use Cloudflare's default (`max-age=0, must-revalidate` with ETags), so a d
 
 One-time setup:
 
-1. **workers.dev subdomain.** In the Cloudflare dashboard, open *Workers & Pages*. If you have never used Workers, it asks you to pick an account subdomain once. Note it, then set `siteUrl: https://sandy-skills.<that-subdomain>.workers.dev` in `sandy.registry.yaml`, run `bun run build`, and commit.
+1. **workers.dev subdomain.** In the Cloudflare dashboard, open *Workers & Pages*. If you have never used Workers, it asks you to pick an account subdomain once. Note it, then set `siteUrl: https://rogue-skills.<that-subdomain>.workers.dev` in `rogue.registry.yaml`, run `bun run build`, and commit.
 2. **Account ID.** Copy the **Account ID** from the same page (or the account home).
 3. **API token.** *Manage Account → Account API Tokens → Create Token*, choose the **Edit Cloudflare Workers** template, and scope it to this account only.
-4. **GitHub secrets.** In the repo, create an environment named `release` (add yourself as a required reviewer), then add `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `SANDY_INDEX_SIGNING_KEY` to it.
+4. **GitHub secrets.** In the repo, create an environment named `release` (add yourself as a required reviewer), then add `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `ROGUE_INDEX_SIGNING_KEY` to it.
 5. **Deploy.** Push to `main`. The first deploy creates the Worker, and the site and index go live at `siteUrl`.
-6. **Sandy.** Set `DEFAULT_INDEX_URL` in Sandy's `src/core/registry.ts` to `<siteUrl>/index.json`.
+6. **Rogue.** Set `DEFAULT_INDEX_URL` in Rogue's `src/core/registry.ts` to `<siteUrl>/index.json`.
 
 Try it locally with `bun run site && bunx wrangler dev`. A manual deploy is `bunx wrangler deploy` after `wrangler login`.
 

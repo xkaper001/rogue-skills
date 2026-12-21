@@ -3,8 +3,8 @@ name: privesc-findings-triage
 description: "Read saved Linux enumeration output (manual commands or a LinPEAS-style report) and turn it into ranked, evidence-backed escalation leads without shipping exploit payloads. Use when the operator has enumeration output."
 license: Apache-2.0
 metadata:
-  sandy.plugin: privilege-escalation
-  sandy.risk: passive
+  rogue.plugin: privilege-escalation
+  rogue.risk: passive
 ---
 
 # Privilege-escalation findings triage

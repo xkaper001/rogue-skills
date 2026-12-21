@@ -1,5 +1,5 @@
 // Shared loading for build, lint, sign and site. The only hand-written inputs are
-// sandy.registry.yaml, plugins/*/sandy.plugin.yaml and the skill folders themselves.
+// rogue.registry.yaml, plugins/*/rogue.plugin.yaml and the skill folders themselves.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { createHash } from "node:crypto";
@@ -23,8 +23,8 @@ export interface ToolReq { id: string; bin: string; versions?: string }
 export interface PluginSpec {
   name: string; displayName: string; version: string; description: string; category: string;
   kind: Kind; autoInstall?: boolean;
-  keywords?: string[]; tools: ToolReq[]; risk: Risk; sandy: string; license: string;
-  /** MCP server presets in Sandy this plugin pairs with (e.g. burp). Configuring one installs the plugin. */
+  keywords?: string[]; tools: ToolReq[]; risk: Risk; rogue: string; license: string;
+  /** MCP server presets in Rogue this plugin pairs with (e.g. burp). Configuring one installs the plugin. */
   mcp?: string[];
 }
 export interface Frontmatter {
@@ -36,7 +36,7 @@ export interface Plugin { spec: PluginSpec; dir: string; skills: Skill[] }
 export interface FileEntry { path: string; sha256: string; size: number }
 
 export function loadConfig(root = ROOT): RegistryConfig {
-  return Bun.YAML.parse(readFileSync(join(root, "sandy.registry.yaml"), "utf8")) as RegistryConfig;
+  return Bun.YAML.parse(readFileSync(join(root, "rogue.registry.yaml"), "utf8")) as RegistryConfig;
 }
 
 export function parseSkill(dir: string): Skill {
@@ -50,9 +50,9 @@ export function parseSkill(dir: string): Skill {
 
 export function loadPlugins(root = ROOT): Plugin[] {
   const pdir = join(root, "plugins");
-  return readdirSync(pdir).filter((n) => existsSync(join(pdir, n, "sandy.plugin.yaml"))).sort().map((n) => {
+  return readdirSync(pdir).filter((n) => existsSync(join(pdir, n, "rogue.plugin.yaml"))).sort().map((n) => {
     const dir = join(pdir, n);
-    const spec = Bun.YAML.parse(readFileSync(join(dir, "sandy.plugin.yaml"), "utf8")) as PluginSpec;
+    const spec = Bun.YAML.parse(readFileSync(join(dir, "rogue.plugin.yaml"), "utf8")) as PluginSpec;
     spec.tools ??= [];
     const sdir = join(dir, "skills");
     const skills = existsSync(sdir) ? readdirSync(sdir).filter((s) => statSync(join(sdir, s)).isDirectory()).sort().map((s) => parseSkill(join(sdir, s))) : [];
@@ -75,7 +75,7 @@ export function walk(dir: string, base = dir): string[] {
 
 export const sha256 = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
 
-/** Files Sandy installs for a plugin: the skills folder only. Generated manifests are not needed by Sandy. */
+/** Files Rogue installs for a plugin: the skills folder only. Generated manifests are not needed by Rogue. */
 export function pluginFiles(p: Plugin): FileEntry[] {
   const sdir = join(p.dir, "skills");
   return walk(sdir).map((f) => {
@@ -88,5 +88,5 @@ export const meta = (s: Skill, k: string) => {
   const v = s.frontmatter.metadata?.[k];
   return typeof v === "string" ? v : undefined;
 };
-export const skillTools = (s: Skill) => (meta(s, "sandy.tools") ?? "").split(/[\s,]+/).filter(Boolean);
+export const skillTools = (s: Skill) => (meta(s, "rogue.tools") ?? "").split(/[\s,]+/).filter(Boolean);
 export const tagFor = (p: PluginSpec) => `${p.name}@${p.version}`;

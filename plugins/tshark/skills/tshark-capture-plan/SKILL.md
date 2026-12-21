@@ -3,9 +3,9 @@ name: tshark-capture-plan
 description: "Plan a scoped, privacy-aware packet capture: choose the interface, capture filter, rotation and storage so the saved pcap is useful and minimal. Use before capturing traffic."
 license: Apache-2.0
 metadata:
-  sandy.plugin: tshark
-  sandy.risk: passive
-  sandy.tools: tshark
+  rogue.plugin: tshark
+  rogue.risk: passive
+  rogue.tools: tshark
 ---
 
 # TShark capture plan

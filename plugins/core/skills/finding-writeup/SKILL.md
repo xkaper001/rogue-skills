@@ -3,9 +3,9 @@ name: finding-writeup
 description: Turn reviewed evidence into a clear finding draft with title, severity, affected assets, evidence citations, impact, uncertainty and remediation. Use when the operator wants to record or report an issue, or asks how to write up something they confirmed.
 license: Apache-2.0
 metadata:
-  sandy.plugin: core
-  sandy.risk: passive
-  sandy.tools: ""
+  rogue.plugin: core
+  rogue.risk: passive
+  rogue.tools: ""
 ---
 
 # Finding write-up
@@ -18,7 +18,7 @@ Use this skill only for targets the operator is authorised to test, inside the a
 
 - Only write up what the evidence supports. A potential advisory match is not a vulnerability until applicability is established (version, configuration, backports, reachable code path).
 - Excluded assets never appear in a finding. Pending-review assets are named as such.
-- The operator decides what is saved. In Sandy, use `sandy_propose_finding`, which records a draft only.
+- The operator decides what is saved. In Rogue, use `rogue_propose_finding`, which records a draft only.
 
 ## Structure
 

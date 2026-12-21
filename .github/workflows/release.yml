@@ -1,8 +1,8 @@
 name: release
 # On main: tag each plugin version that has no tag yet, build and sign the registry index,
 # attest it, and deploy the website (which serves index.json) to Cloudflare as a Worker with
-# static assets. wrangler.jsonc is generated from sandy.registry.yaml (domain = siteUrl).
-# Secrets in the "release" environment: SANDY_INDEX_SIGNING_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+# static assets. wrangler.jsonc is generated from rogue.registry.yaml (domain = siteUrl).
+# Secrets in the "release" environment: ROGUE_INDEX_SIGNING_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 on:
   push:
     branches: [main]
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
-    environment: release   # protect with required reviewers; holds SANDY_INDEX_SIGNING_KEY
+    environment: release   # protect with required reviewers; holds ROGUE_INDEX_SIGNING_KEY
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,9 +28,9 @@ jobs:
       - run: bun tools/build.ts --check
       - name: Tag new plugin versions
         run: |
-          git config user.name "sandy-release"
-          git config user.email "sandy-release@users.noreply.github.com"
-          for f in plugins/*/sandy.plugin.yaml; do
+          git config user.name "rogue-release"
+          git config user.email "rogue-release@users.noreply.github.com"
+          for f in plugins/*/rogue.plugin.yaml; do
             name=$(bun -e "console.log(Bun.YAML.parse(await Bun.file('$f').text()).name)")
             version=$(bun -e "console.log(Bun.YAML.parse(await Bun.file('$f').text()).version)")
             tag="$name@$version"
@@ -42,7 +42,7 @@ jobs:
           done
       - name: Build and sign the registry index
         env:
-          SANDY_INDEX_SIGNING_KEY: ${{ secrets.SANDY_INDEX_SIGNING_KEY }}
+          ROGUE_INDEX_SIGNING_KEY: ${{ secrets.ROGUE_INDEX_SIGNING_KEY }}
         run: |
           bun tools/build.ts --index dist/index.json
           bun tools/sign.ts sign dist/index.json
@@ -61,6 +61,6 @@ jobs:
       - name: Check the live index
         continue-on-error: true   # informational: the edge may serve the previous index for up to 5 minutes
         run: |
-          site=$(bun -e "console.log(Bun.YAML.parse(await Bun.file('sandy.registry.yaml').text()).siteUrl)")
+          site=$(bun -e "console.log(Bun.YAML.parse(await Bun.file('rogue.registry.yaml').text()).siteUrl)")
           curl -fsS "$site/index.json" -o live.json && curl -fsS "$site/index.json.sig" -o live.json.sig
           cmp live.json dist/index.json || echo "::warning::live index differs from this build (edge cache up to 5 minutes)"

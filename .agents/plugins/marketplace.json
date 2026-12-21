@@ -1,7 +1,7 @@
 {
-  "name": "sandy",
+  "name": "rogue",
   "interface": {
-    "displayName": "Sandy Skills"
+    "displayName": "Rogue Skills"
   },
   "plugins": [
     {

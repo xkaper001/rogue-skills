@@ -3,9 +3,9 @@ name: tshark-traffic-triage
 description: "Read a saved pcap with TShark display filters to extract protocols, hosts, cleartext credentials and anomalies into cited leads. Use when the operator has a capture file."
 license: Apache-2.0
 metadata:
-  sandy.plugin: tshark
-  sandy.risk: passive
-  sandy.tools: tshark
+  rogue.plugin: tshark
+  rogue.risk: passive
+  rogue.tools: tshark
 ---
 
 # TShark traffic triage

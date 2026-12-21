@@ -3,9 +3,9 @@ name: executive-summary
 description: Write a one-page executive summary of an engagement for non-technical leadership, from saved findings only. Use when the operator asks for an executive summary, a management overview, or the opening section of a report.
 license: Apache-2.0
 metadata:
-  sandy.plugin: reporting
-  sandy.risk: passive
-  sandy.tools: ""
+  rogue.plugin: reporting
+  rogue.risk: passive
+  rogue.tools: ""
 ---
 
 # Executive summary
@@ -16,8 +16,8 @@ Use this skill only for targets the operator is authorised to test, inside the a
 
 ## Inputs
 
-- Saved findings with their severity and review state. In Sandy, use `sandy_list_findings`. Leave out drafts and anything not yet reviewed.
-- The engagement objective, scope and dates. In Sandy, use `sandy_case_summary`.
+- Saved findings with their severity and review state. In Rogue, use `rogue_list_findings`. Leave out drafts and anything not yet reviewed.
+- The engagement objective, scope and dates. In Rogue, use `rogue_case_summary`.
 - Anything the client said matters most (a launch, a regulator, a past incident). Ask if you don't know.
 
 ## Structure (one page)

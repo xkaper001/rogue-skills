@@ -4,11 +4,11 @@
   "version": "0.1.0",
   "description": "Plan scoped Nikto web server scans and triage saved Nikto output into cited, de-duplicated findings.",
   "author": {
-    "name": "Sandy maintainers",
-    "url": "https://github.com/xkaper001/sandy-skills"
+    "name": "Rogue maintainers",
+    "url": "https://github.com/xkaper001/rogue-skills"
   },
-  "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/nikto/",
-  "repository": "https://github.com/xkaper001/sandy-skills",
+  "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/nikto/",
+  "repository": "https://github.com/xkaper001/rogue-skills",
   "license": "Apache-2.0",
   "keywords": [
     "nikto",

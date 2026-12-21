@@ -1,11 +1,11 @@
 ---
 name: ghidra-mcp-setup
-description: "Connect Ghidra to an assistant through the GhidraMCP plugin and its ghidra-mcp bridge: install the extension, enable the plugin, start the bridge, and connect from Sandy, Claude Code or Codex. Use when the operator wants the assistant to read or annotate a program in Ghidra, or Ghidra's MCP tools are missing or failing."
+description: "Connect Ghidra to an assistant through the GhidraMCP plugin and its ghidra-mcp bridge: install the extension, enable the plugin, start the bridge, and connect from Rogue, Claude Code or Codex. Use when the operator wants the assistant to read or annotate a program in Ghidra, or Ghidra's MCP tools are missing or failing."
 license: Apache-2.0
 metadata:
-  sandy.plugin: ghidra
-  sandy.risk: passive
-  sandy.tools: ghidra
+  rogue.plugin: ghidra
+  rogue.risk: passive
+  rogue.tools: ghidra
 ---
 
 # Ghidra MCP setup
@@ -36,7 +36,7 @@ uvx --from git+https://github.com/LaurieWired/GhidraMCP ghidra-mcp --ghidra-serv
 
 Without uv, `pip install git+https://github.com/LaurieWired/GhidraMCP` and run `ghidra-mcp` with the same arguments.
 
-- **Sandy:** run `/mcp`, choose **Add Ghidra…**, then **Use in this workspace**. Reading is passive. Renaming, retyping and commenting are active: Confirm mode asks before each one, Auto runs them. Decompiled code, disassembly, strings and memory follow *Ask before sharing evidence excerpts*.
+- **Rogue:** run `/mcp`, choose **Add Ghidra…**, then **Use in this workspace**. Reading is passive. Renaming, retyping and commenting are active: Confirm mode asks before each one, Auto runs them. Decompiled code, disassembly, strings and memory follow *Ask before sharing evidence excerpts*.
 - **Claude Code:** `claude mcp add ghidra -- uvx --from git+https://github.com/LaurieWired/GhidraMCP ghidra-mcp --ghidra-server http://127.0.0.1:8080/`
 - **Other clients:** use the same command as a stdio server, or start the bridge with `--transport streamable-http --mcp-port 8081` and connect to `http://127.0.0.1:8081/mcp`.
 

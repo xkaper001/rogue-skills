@@ -3,9 +3,9 @@ name: web-test-plan
 description: Build a scoped web application test plan from the rules of engagement and saved recon, organised by OWASP Web Security Testing Guide areas, with each check marked passive or target-facing. Use when the operator starts a web app engagement or asks what to test next on an in-scope site.
 license: Apache-2.0
 metadata:
-  sandy.plugin: web-methodology
-  sandy.risk: active
-  sandy.tools: ""
+  rogue.plugin: web-methodology
+  rogue.risk: active
+  rogue.tools: ""
 ---
 
 # Web application test plan
@@ -18,7 +18,7 @@ Use this skill only for targets the operator is authorised to test, inside the a
 
 - Approved scope: hostnames, paths, environments (production or staging), test accounts and roles.
 - Rules of engagement: testing windows, rate limits, forbidden techniques (often denial of service and brute force), data handling.
-- Saved recon: port scans, fingerprints, crawls. In Sandy, use `sandy_case_summary` and `sandy_list_ports`.
+- Saved recon: port scans, fingerprints, crawls. In Rogue, use `rogue_case_summary` and `rogue_list_ports`.
 
 ## Build the plan
 

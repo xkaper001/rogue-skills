@@ -3,9 +3,9 @@ name: sqlmap-injection-testing
 description: "Plan a scoped, least-impact sqlmap run against a parameter you already suspect is injectable: set detection level, risk, techniques and safeguards. Use before running sqlmap, and only where exploitation is authorised."
 license: Apache-2.0
 metadata:
-  sandy.plugin: sqlmap
-  sandy.risk: intrusive
-  sandy.tools: sqlmap
+  rogue.plugin: sqlmap
+  rogue.risk: intrusive
+  rogue.tools: sqlmap
 ---
 
 # sqlmap injection testing

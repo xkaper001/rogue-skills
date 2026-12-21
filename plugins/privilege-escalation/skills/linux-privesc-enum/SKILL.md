@@ -3,8 +3,8 @@ name: linux-privesc-enum
 description: "Plan a thorough, low-noise Linux privilege-escalation enumeration on a host you already have access to: which vectors to check and how to save output for review. Use when starting post-access enumeration."
 license: Apache-2.0
 metadata:
-  sandy.plugin: privilege-escalation
-  sandy.risk: active
+  rogue.plugin: privilege-escalation
+  rogue.risk: active
 ---
 
 # Linux privilege-escalation enumeration

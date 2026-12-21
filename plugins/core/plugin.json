@@ -4,11 +4,11 @@
   "version": "0.1.0",
   "description": "Tool-agnostic skills for authorised engagements. Scope checks before any target-facing step, cited review of saved evidence, and finding write-ups.",
   "author": {
-    "name": "Sandy maintainers",
-    "url": "https://github.com/xkaper001/sandy-skills"
+    "name": "Rogue maintainers",
+    "url": "https://github.com/xkaper001/rogue-skills"
   },
-  "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/core/",
-  "repository": "https://github.com/xkaper001/sandy-skills",
+  "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/core/",
+  "repository": "https://github.com/xkaper001/rogue-skills",
   "license": "Apache-2.0",
   "keywords": [
     "pentest",
@@ -19,7 +19,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Sandy Core",
+        "displayName": "Rogue Core",
         "shortDescription": "Tool-agnostic skills for authorised engagements. Scope checks before any target-facing step, cited review of saved evidence, and finding write-ups.",
         "category": "workflow"
       }

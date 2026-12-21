@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "sandy-skills",
+      "name": "rogue-skills",
       "devDependencies": {
         "@types/bun": "^1.4.5",
         "marked": "^17.0.0",

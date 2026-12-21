@@ -3,9 +3,9 @@ name: whatweb-results-triage
 description: Read saved WhatWeb output (JSON, XML or brief log) and turn it into technology, version and exposure leads with confidence and citations. Use when the operator has WhatWeb results or asks what a site is running.
 license: Apache-2.0
 metadata:
-  sandy.plugin: whatweb
-  sandy.risk: passive
-  sandy.tools: whatweb
+  rogue.plugin: whatweb
+  rogue.risk: passive
+  rogue.tools: whatweb
 ---
 
 # WhatWeb results triage

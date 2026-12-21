@@ -10,5 +10,5 @@ tools:
     bin: sqlmap
     versions: ">=1.6"
 risk: intrusive
-sandy: ">=0.2.0"
+rogue: ">=0.2.0"
 license: Apache-2.0

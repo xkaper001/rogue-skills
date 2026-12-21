@@ -7,5 +7,5 @@ category: reporting
 keywords: [report, executive-summary, remediation, pentest-report]
 tools: []
 risk: passive
-sandy: ">=0.2.0"
+rogue: ">=0.2.0"
 license: Apache-2.0

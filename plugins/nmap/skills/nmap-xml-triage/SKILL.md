@@ -3,9 +3,9 @@ name: nmap-xml-triage
 description: Triage saved Nmap XML into a ranked list of interesting services, version leads and follow-up checks, citing the run and host for each item. Use when the operator has an nmap -oX file or asks what stands out in a port scan.
 license: Apache-2.0
 metadata:
-  sandy.plugin: nmap
-  sandy.risk: passive
-  sandy.tools: nmap
+  rogue.plugin: nmap
+  rogue.risk: passive
+  rogue.tools: nmap
 ---
 
 # Nmap XML triage
@@ -22,7 +22,7 @@ Use this skill only for targets the operator is authorised to test, inside the a
 - `service@conf` below 10 and `extrainfo` fields are hints, not facts.
 - `hostname` entries of type PTR come from reverse DNS and may point outside scope.
 
-In Sandy, the import already normalises this. Use `sandy_list_ports` and `sandy_port_history` rather than parsing by hand.
+In Rogue, the import already normalises this. Use `rogue_list_ports` and `rogue_port_history` rather than parsing by hand.
 
 ## Rank what stands out
 

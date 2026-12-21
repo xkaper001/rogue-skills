@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "description": "Reverse engineer binaries with Ghidra through the GhidraMCP plugin. Triage a program into cited leads (attack surface, secrets, unsafe parsing, auth and crypto), and keep the Ghidra project annotated as you go. Everything works on a binary the operator already has; nothing reaches a target.",
   "author": {
-    "name": "Sandy maintainers",
-    "url": "https://github.com/xkaper001/sandy-skills"
+    "name": "Rogue maintainers",
+    "url": "https://github.com/xkaper001/rogue-skills"
   },
-  "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/ghidra/",
-  "repository": "https://github.com/xkaper001/sandy-skills",
+  "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/ghidra/",
+  "repository": "https://github.com/xkaper001/rogue-skills",
   "license": "Apache-2.0",
   "keywords": [
     "ghidra",

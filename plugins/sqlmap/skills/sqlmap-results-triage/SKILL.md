@@ -3,9 +3,9 @@ name: sqlmap-results-triage
 description: "Read saved sqlmap output and session logs to confirm what was proven, what data was touched, and the real impact, with citations. Use when the operator has sqlmap results."
 license: Apache-2.0
 metadata:
-  sandy.plugin: sqlmap
-  sandy.risk: passive
-  sandy.tools: sqlmap
+  rogue.plugin: sqlmap
+  rogue.risk: passive
+  rogue.tools: sqlmap
 ---
 
 # sqlmap results triage

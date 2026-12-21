@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Agent Skills spec checks plus Sandy's offsec content policy.
+// Agent Skills spec checks plus Rogue's offsec content policy.
 //   bun tools/lint.ts                 lint everything
 //   bun tools/lint.ts --base <ref>    also require a version bump for plugins changed since <ref>
 import { lstatSync, readdirSync, readFileSync } from "node:fs";
@@ -36,7 +36,7 @@ const isDocIp = (ip: string) => {
 const IP_RE = /\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g;
 // Domains used in examples must be reserved example names (RFC 2606 / 6761).
 const DOMAIN_RE = /\b(?:[a-z0-9-]+\.)+(?:com|net|org|io|ai|dev|co|uk|in|de|app)\b/g;
-const ALLOWED_DOMAINS = /(^|\.)(example\.(com|net|org)|nmap\.org|github\.com|githubusercontent\.com|agentskills\.io|owasp\.org|sandy\.ai)$/i;
+const ALLOWED_DOMAINS = /(^|\.)(example\.(com|net|org)|nmap\.org|github\.com|githubusercontent\.com|agentskills\.io|owasp\.org|rogue\.ai)$/i;
 
 export interface Problem { where: string; message: string }
 
@@ -56,7 +56,7 @@ export function lintPlugin(p: Plugin, root = ROOT): Problem[] {
   if (s.autoInstall !== undefined && (typeof s.autoInstall !== "boolean" || s.kind !== "standalone")) add(rel, "autoInstall is a boolean for standalone plugins only (tool plugins install when their tool is detected)");
   if (s.autoInstall && s.risk !== "passive") add(rel, "only passive standalone plugins may install for everyone (autoInstall)");
   for (const t of s.tools) if (!NAME_RE.test(t.id) || !t.bin) add(rel, `tool ${JSON.stringify(t)} needs a kebab-case id and a bin`);
-  if (s.mcp !== undefined && (!Array.isArray(s.mcp) || s.mcp.some((m) => typeof m !== "string" || !NAME_RE.test(m)))) add(rel, "mcp must be a list of kebab-case Sandy MCP preset ids");
+  if (s.mcp !== undefined && (!Array.isArray(s.mcp) || s.mcp.some((m) => typeof m !== "string" || !NAME_RE.test(m)))) add(rel, "mcp must be a list of kebab-case Rogue MCP preset ids");
   if (s.mcp?.length && s.kind !== "tool") add(rel, "only tool plugins can pair with an MCP server (mcp)");
   if (!p.skills.length) add(rel, "plugin has no skills");
 
@@ -89,12 +89,12 @@ export function lintPlugin(p: Plugin, root = ROOT): Problem[] {
     if (fm.compatibility !== undefined && (typeof fm.compatibility !== "string" || fm.compatibility.length > 500)) add(where, "compatibility must be a string ≤500 chars");
     for (const k of Object.keys(fm)) if (!FM_KEYS.has(k)) add(where, `unknown frontmatter key "${k}" (put extra data under metadata)`);
     if (fm.metadata && (typeof fm.metadata !== "object" || Object.values(fm.metadata).some((v) => typeof v !== "string"))) add(where, "metadata must map strings to strings (quote numbers)");
-    if (meta(sk, "sandy.plugin") !== s.name) add(where, `metadata sandy.plugin must be "${s.name}"`);
-    const risk = meta(sk, "sandy.risk");
-    if (!risk || !RISKS.includes(risk as any)) add(where, `metadata sandy.risk must be one of ${RISKS.join(", ")}`);
+    if (meta(sk, "rogue.plugin") !== s.name) add(where, `metadata rogue.plugin must be "${s.name}"`);
+    const risk = meta(sk, "rogue.risk");
+    if (!risk || !RISKS.includes(risk as any)) add(where, `metadata rogue.risk must be one of ${RISKS.join(", ")}`);
     else maxRisk = Math.max(maxRisk, riskRank(risk));
     const known = new Set(s.tools.map((t) => t.id));
-    for (const t of skillTools(sk)) if (!known.has(t)) add(where, `metadata sandy.tools lists "${t}", which the plugin does not declare`);
+    for (const t of skillTools(sk)) if (!known.has(t)) add(where, `metadata rogue.tools lists "${t}", which the plugin does not declare`);
     const at = fm["allowed-tools"];
     if (at && risk !== "passive" && /\bBash\b|\bshell\b|\bexec\b/i.test(String(at))) add(where, "allowed-tools must not pre-approve shell access for active or intrusive skills");
 
@@ -138,10 +138,10 @@ export async function missingBumps(base: string, root = ROOT): Promise<Problem[]
   const out: Problem[] = [];
   for (const p of loadPlugins(root)) {
     if (!changed.has(p.spec.name)) continue;
-    const old = await run(["show", `${base}:plugins/${p.spec.name}/sandy.plugin.yaml`]);
+    const old = await run(["show", `${base}:plugins/${p.spec.name}/rogue.plugin.yaml`]);
     if (old.code !== 0) continue; // new plugin
     const prev = (Bun.YAML.parse(old.out) as any).version;
-    if (prev === p.spec.version) out.push({ where: `plugins/${p.spec.name}`, message: `files changed but version is still ${prev}; bump it in sandy.plugin.yaml` });
+    if (prev === p.spec.version) out.push({ where: `plugins/${p.spec.name}`, message: `files changed but version is still ${prev}; bump it in rogue.plugin.yaml` });
   }
   return out;
 }

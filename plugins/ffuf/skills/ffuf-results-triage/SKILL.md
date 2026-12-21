@@ -3,9 +3,9 @@ name: ffuf-results-triage
 description: "Read saved ffuf JSON output, strip the baseline noise, and turn real hits into ranked discoveries with citations. Use when the operator has ffuf results."
 license: Apache-2.0
 metadata:
-  sandy.plugin: ffuf
-  sandy.risk: passive
-  sandy.tools: ffuf
+  rogue.plugin: ffuf
+  rogue.risk: passive
+  rogue.tools: ffuf
 ---
 
 # ffuf results triage

@@ -3,9 +3,9 @@ name: nikto-results-triage
 description: "Read saved Nikto JSON or XML output and turn it into ranked, de-duplicated findings with severity, evidence and next steps. Use when the operator has Nikto results."
 license: Apache-2.0
 metadata:
-  sandy.plugin: nikto
-  sandy.risk: passive
-  sandy.tools: nikto
+  rogue.plugin: nikto
+  rogue.risk: passive
+  rogue.tools: nikto
 ---
 
 # Nikto results triage

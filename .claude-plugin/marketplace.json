@@ -1,10 +1,10 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "sandy",
+  "name": "rogue",
   "description": "Maintainer-curated skills for authorised penetration testing, one plugin per tool.",
   "owner": {
-    "name": "Sandy maintainers",
-    "url": "https://github.com/xkaper001/sandy-skills"
+    "name": "Rogue maintainers",
+    "url": "https://github.com/xkaper001/rogue-skills"
   },
   "plugins": [
     {
@@ -24,9 +24,9 @@
         "repeater"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/burp/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/burp/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "tool",
           "risk": "active",
           "tools": [
@@ -35,7 +35,7 @@
               "bin": "burpsuite"
             }
           ],
-          "minSandy": ">=0.3.0",
+          "minRogue": ">=0.3.0",
           "mcp": [
             "burp"
           ]
@@ -45,7 +45,7 @@
     {
       "name": "core",
       "source": "./plugins/core",
-      "displayName": "Sandy Core",
+      "displayName": "Rogue Core",
       "description": "Tool-agnostic skills for authorised engagements. Scope checks before any target-facing step, cited review of saved evidence, and finding write-ups.",
       "version": "0.1.0",
       "category": "workflow",
@@ -57,13 +57,13 @@
         "reporting"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/core/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/core/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "standalone",
           "risk": "passive",
           "tools": [],
-          "minSandy": ">=0.2.0"
+          "minRogue": ">=0.2.0"
         }
       }
     },
@@ -82,9 +82,9 @@
         "dast"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/ffuf/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/ffuf/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "tool",
           "risk": "active",
           "tools": [
@@ -94,7 +94,7 @@
               "versions": ">=2.0"
             }
           ],
-          "minSandy": ">=0.2.0"
+          "minRogue": ">=0.2.0"
         }
       }
     },
@@ -115,9 +115,9 @@
         "mcp"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/ghidra/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/ghidra/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "tool",
           "risk": "passive",
           "tools": [
@@ -126,7 +126,7 @@
               "bin": "ghidra"
             }
           ],
-          "minSandy": ">=0.4.7",
+          "minRogue": ">=0.4.7",
           "mcp": [
             "ghidra"
           ]
@@ -148,9 +148,9 @@
         "misconfiguration"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/nikto/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/nikto/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "tool",
           "risk": "active",
           "tools": [
@@ -160,7 +160,7 @@
               "versions": ">=2.1"
             }
           ],
-          "minSandy": ">=0.2.0"
+          "minRogue": ">=0.2.0"
         }
       }
     },
@@ -179,9 +179,9 @@
         "recon"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/nmap/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/nmap/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "tool",
           "risk": "active",
           "tools": [
@@ -191,7 +191,7 @@
               "versions": ">=7.80"
             }
           ],
-          "minSandy": ">=0.2.0"
+          "minRogue": ">=0.2.0"
         }
       }
     },
@@ -210,9 +210,9 @@
         "cve"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/nuclei/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/nuclei/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "tool",
           "risk": "active",
           "tools": [
@@ -222,7 +222,7 @@
               "versions": ">=3.0"
             }
           ],
-          "minSandy": ">=0.2.0"
+          "minRogue": ">=0.2.0"
         }
       }
     },
@@ -241,13 +241,13 @@
         "enumeration"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/privilege-escalation/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/privilege-escalation/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "standalone",
           "risk": "active",
           "tools": [],
-          "minSandy": ">=0.2.0"
+          "minRogue": ">=0.2.0"
         }
       }
     },
@@ -266,13 +266,13 @@
         "pentest-report"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/reporting/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/reporting/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "standalone",
           "risk": "passive",
           "tools": [],
-          "minSandy": ">=0.2.0"
+          "minRogue": ">=0.2.0"
         }
       }
     },
@@ -291,9 +291,9 @@
         "database"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/sqlmap/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/sqlmap/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "tool",
           "risk": "intrusive",
           "tools": [
@@ -303,7 +303,7 @@
               "versions": ">=1.6"
             }
           ],
-          "minSandy": ">=0.2.0"
+          "minRogue": ">=0.2.0"
         }
       }
     },
@@ -322,9 +322,9 @@
         "forensics"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/tshark/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/tshark/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "tool",
           "risk": "passive",
           "tools": [
@@ -334,7 +334,7 @@
               "versions": ">=3.6"
             }
           ],
-          "minSandy": ">=0.2.0"
+          "minRogue": ">=0.2.0"
         }
       }
     },
@@ -354,13 +354,13 @@
         "test-plan"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/web-methodology/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/web-methodology/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "standalone",
           "risk": "active",
           "tools": [],
-          "minSandy": ">=0.2.0"
+          "minRogue": ">=0.2.0"
         }
       }
     },
@@ -379,9 +379,9 @@
         "recon"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://sandy-skills.xkaper.workers.dev/plugins/whatweb/",
+      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/whatweb/",
       "metadata": {
-        "sandy": {
+        "rogue": {
           "kind": "tool",
           "risk": "active",
           "tools": [
@@ -391,7 +391,7 @@
               "versions": ">=0.5.0"
             }
           ],
-          "minSandy": ">=0.2.0"
+          "minRogue": ">=0.2.0"
         }
       }
     }

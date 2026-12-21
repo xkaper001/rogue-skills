@@ -3,9 +3,9 @@ name: remediation-plan
 description: Turn saved findings into a prioritised remediation plan with owners, effort, quick wins and verification steps. Use when the operator or client asks what to fix first, wants a remediation roadmap, or is planning a retest.
 license: Apache-2.0
 metadata:
-  sandy.plugin: reporting
-  sandy.risk: passive
-  sandy.tools: ""
+  rogue.plugin: reporting
+  rogue.risk: passive
+  rogue.tools: ""
 ---
 
 # Remediation plan
@@ -16,7 +16,7 @@ Use this skill only for targets the operator is authorised to test, inside the a
 
 ## Steps
 
-1. Collect reviewed findings with severity, affected assets and remediation notes. In Sandy, use `sandy_list_findings`.
+1. Collect reviewed findings with severity, affected assets and remediation notes. In Rogue, use `rogue_list_findings`.
 2. Group findings that share a root cause (one outdated base image, one missing header policy, one weak TLS configuration). Fixing the cause closes several findings at once.
 3. Score each group on two axes: **risk** (severity, exposure to the internet, data involved) and **effort** (configuration change, code change, vendor dependency).
 4. Order the plan:

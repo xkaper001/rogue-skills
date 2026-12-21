@@ -7,5 +7,5 @@ category: methodology
 keywords: [privesc, linux, post-exploitation, enumeration]
 tools: []
 risk: active
-sandy: ">=0.2.0"
+rogue: ">=0.2.0"
 license: Apache-2.0
