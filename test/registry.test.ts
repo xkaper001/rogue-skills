@@ -78,16 +78,22 @@ test("index lists every skill file with a matching hash, and the signature round
   expect(verifyIndex(bytes, sig, [other])).toBe(false);
 });
 
-test("wrangler config: assets-only Worker on workers.dev, no custom domain", () => {
+test("cf config: assets-only Worker on workers.dev, no custom domain", () => {
   const d = copyRepo();
   const cfg = (url: string) => writeFileSync(join(d, "rogue.registry.yaml"), readFileSync(join(ROOT, "rogue.registry.yaml"), "utf8").replace(/siteUrl: .*/, `siteUrl: ${url}`));
   cfg("https://rogue-skills.acme.workers.dev");
-  const w = JSON.parse(outputs(d)["wrangler.jsonc"]!.replace(/^\/\/.*\n/, ""));
-  expect(w.name).toBe("rogue-skills");
-  expect(w.main).toBeUndefined();
-  expect(w.workers_dev).toBe(true);
-  expect(w.routes).toBeUndefined();
-  expect(w.assets).toEqual({ directory: "./dist/site", not_found_handling: "404-page", html_handling: "auto-trailing-slash" });
+  const out = outputs(d);
+  expect(out["wrangler.jsonc"]).toBeUndefined();
+  const cf = out["cloudflare.config.ts"]!;
+  expect(cf).toContain('import { defineConfig } from "cf/config";');
+  expect(cf).toContain('name: "rogue-skills",');
+  expect(cf).toContain("workersDev: true,");
+  expect(cf).toContain("previewUrls: false,");
+  expect(cf).toContain('htmlHandling: "auto-trailing-slash",');
+  expect(cf).toContain('notFoundHandling: "404-page",');
+  expect(cf).not.toContain("entrypoint");
+  expect(cf).not.toContain("routes");
+  expect(out["wrangler.config.ts"]).toContain('assetsDirectory: "./dist/site",');
   cfg("https://skills.example.com");
   expect(() => outputs(d)).toThrow("workers.dev");
   cfg("https://other-name.acme.workers.dev");

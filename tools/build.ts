@@ -83,25 +83,62 @@ export function registryIndex(c: RegistryConfig, ps: Plugin[], generated = new D
   };
 }
 
-/** Cloudflare Worker with static assets only (no script), served on its workers.dev address. */
-export function wranglerConfig(c: RegistryConfig) {
+/** Cloudflare Worker with static assets only (no script), served on its workers.dev address. Deployed with the cf CLI. */
+export function cloudflareWorker(c: RegistryConfig) {
   const name = c.cloudflare?.worker ?? "rogue-skills";
   const host = new URL(c.siteUrl).host;
   if (!host.endsWith(".workers.dev") || host.split(".")[0] !== name) throw new Error(`siteUrl must be https://${name}.<account-subdomain>.workers.dev (got ${c.siteUrl})`);
   return {
-    $schema: "node_modules/wrangler/config-schema.json",
     name,
-    compatibility_date: "2026-12-07",
-    assets: { directory: "./dist/site", not_found_handling: "404-page", html_handling: "auto-trailing-slash" },
-    workers_dev: true,
-    preview_urls: false,
+    compatibilityDate: "2026-12-07",
+    workersDev: true,
+    previewUrls: false,
+    assets: { htmlHandling: "auto-trailing-slash", notFoundHandling: "404-page" },
   };
+}
+
+/** Where cf build (via the Wrangler bundler) takes the static assets from. tools/site.ts writes them. */
+export const ASSETS_DIRECTORY = "./dist/site";
+
+const ts = JSON.stringify;
+
+/** cloudflare.config.ts, in the same shape `cf migrate` writes. */
+export function cloudflareConfigTs(c: RegistryConfig) {
+  const w = cloudflareWorker(c);
+  return `// ${GENERATED_NOTE} Worker name comes from rogue.registry.yaml.
+import { defineConfig } from "cf/config";
+
+export default defineConfig({
+\tworker: {
+\t\tname: ${ts(w.name)},
+\t\tcompatibilityDate: ${ts(w.compatibilityDate)},
+\t\tworkersDev: ${w.workersDev},
+\t\tpreviewUrls: ${w.previewUrls},
+\t\tassets: {
+\t\t\thtmlHandling: ${ts(w.assets.htmlHandling)},
+\t\t\tnotFoundHandling: ${ts(w.assets.notFoundHandling)},
+\t\t},
+\t},
+});
+`;
+}
+
+/** wrangler.config.ts: build settings for the Wrangler bundler that cf build uses for this project. */
+export function wranglerBuildConfigTs() {
+  return `// ${GENERATED_NOTE} Build settings for cf build (Wrangler bundler).
+import { defineWranglerConfig } from "wrangler/experimental-config";
+
+export default defineWranglerConfig({
+\tassetsDirectory: ${ts(ASSETS_DIRECTORY)},
+});
+`;
 }
 
 export function outputs(root = ROOT): Record<string, string> {
   const c = loadConfig(root), ps = loadPlugins(root);
   const out: Record<string, string> = {
-    "wrangler.jsonc": `// ${GENERATED_NOTE} Worker name comes from rogue.registry.yaml.\n` + json(wranglerConfig(c)),
+    "cloudflare.config.ts": cloudflareConfigTs(c),
+    "wrangler.config.ts": wranglerBuildConfigTs(),
     ".claude-plugin/marketplace.json": json(claudeMarketplace(c, ps)),
     ".agents/plugins/marketplace.json": json(codexMarketplace(c, ps)),
   };

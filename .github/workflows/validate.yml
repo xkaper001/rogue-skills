@@ -15,7 +15,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - run: bun install --frozen-lockfile
       - name: Lint skills (spec + offsec policy)
         run: bun tools/lint.ts ${{ github.event_name == 'pull_request' && format('--base origin/{0}', github.base_ref) || '' }}
@@ -45,6 +45,8 @@ jobs:
           npx -y @openai/codex@latest plugin list | tee codex.txt
           for p in plugins/*/; do grep -q "$(basename "$p")@" codex.txt; done
       - name: Website builds and the Cloudflare config is valid
+        env:
+          CF_SEND_TELEMETRY: "false"
         run: |
           bun tools/site.ts
-          bunx wrangler deploy --dry-run --config wrangler.jsonc
+          npx cf deploy --dry-run   # builds and validates; no credentials, no upload

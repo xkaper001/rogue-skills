@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.cloudflare/
 *.key
 *.pem
 .env
