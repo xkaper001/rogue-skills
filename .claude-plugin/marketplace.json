@@ -24,7 +24,7 @@
         "repeater"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/burp/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/burp/",
       "metadata": {
         "rogue": {
           "kind": "tool",
@@ -57,7 +57,7 @@
         "reporting"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/core/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/core/",
       "metadata": {
         "rogue": {
           "kind": "standalone",
@@ -82,7 +82,7 @@
         "dast"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/ffuf/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/ffuf/",
       "metadata": {
         "rogue": {
           "kind": "tool",
@@ -115,7 +115,7 @@
         "mcp"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/ghidra/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/ghidra/",
       "metadata": {
         "rogue": {
           "kind": "tool",
@@ -148,7 +148,7 @@
         "misconfiguration"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/nikto/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/nikto/",
       "metadata": {
         "rogue": {
           "kind": "tool",
@@ -179,7 +179,7 @@
         "recon"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/nmap/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/nmap/",
       "metadata": {
         "rogue": {
           "kind": "tool",
@@ -210,7 +210,7 @@
         "cve"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/nuclei/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/nuclei/",
       "metadata": {
         "rogue": {
           "kind": "tool",
@@ -241,7 +241,7 @@
         "enumeration"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/privilege-escalation/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/privilege-escalation/",
       "metadata": {
         "rogue": {
           "kind": "standalone",
@@ -266,7 +266,7 @@
         "pentest-report"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/reporting/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/reporting/",
       "metadata": {
         "rogue": {
           "kind": "standalone",
@@ -291,7 +291,7 @@
         "database"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/sqlmap/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/sqlmap/",
       "metadata": {
         "rogue": {
           "kind": "tool",
@@ -322,7 +322,7 @@
         "forensics"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/tshark/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/tshark/",
       "metadata": {
         "rogue": {
           "kind": "tool",
@@ -354,7 +354,7 @@
         "test-plan"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/web-methodology/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/web-methodology/",
       "metadata": {
         "rogue": {
           "kind": "standalone",
@@ -379,7 +379,7 @@
         "recon"
       ],
       "license": "Apache-2.0",
-      "homepage": "https://rogue-skills.xkaper.workers.dev/plugins/whatweb/",
+      "homepage": "https://skills.rogue.xkaper.dev/plugins/whatweb/",
       "metadata": {
         "rogue": {
           "kind": "tool",

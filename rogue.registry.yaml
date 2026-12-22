@@ -6,11 +6,12 @@ owner:
   name: Rogue maintainers
   url: https://github.com/xkaper001/rogue-skills
 repo: xkaper001/rogue-skills
-# Public skills website, served by the Cloudflare Worker below on its workers.dev address
-# (https://<worker>.<account-subdomain>.workers.dev). The signed index is at <siteUrl>/index.json.
-siteUrl: https://rogue-skills.xkaper.workers.dev
+# Public skills website, served by the Cloudflare Worker below. The signed index is at <siteUrl>/index.json.
+# Either a custom domain, which the deploy attaches to the Worker, or the Worker's workers.dev address
+# (https://<worker>.<account-subdomain>.workers.dev). The workers.dev address keeps working either way.
+siteUrl: https://skills.rogue.xkaper.dev
 # Cloudflare Worker (static assets only) that serves the website and the index.
-# Its name is the first part of the workers.dev hostname in siteUrl.
+# With a workers.dev siteUrl, its name is the first part of the hostname.
 cloudflare:
   worker: rogue-skills
 # Where Rogue downloads skill files from, at each plugin's release tag.

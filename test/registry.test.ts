@@ -78,7 +78,7 @@ test("index lists every skill file with a matching hash, and the signature round
   expect(verifyIndex(bytes, sig, [other])).toBe(false);
 });
 
-test("cf config: assets-only Worker on workers.dev, no custom domain", () => {
+test("cf config: assets-only Worker on a workers.dev siteUrl, no custom domain", () => {
   const d = copyRepo();
   const cfg = (url: string) => writeFileSync(join(d, "rogue.registry.yaml"), readFileSync(join(ROOT, "rogue.registry.yaml"), "utf8").replace(/siteUrl: .*/, `siteUrl: ${url}`));
   cfg("https://rogue-skills.acme.workers.dev");
@@ -93,11 +93,32 @@ test("cf config: assets-only Worker on workers.dev, no custom domain", () => {
   expect(cf).toContain('notFoundHandling: "404-page",');
   expect(cf).not.toContain("entrypoint");
   expect(cf).not.toContain("routes");
+  expect(cf).not.toContain("domains");
   expect(out["wrangler.config.ts"]).toContain('assetsDirectory: "./dist/site",');
-  cfg("https://skills.example.com");
-  expect(() => outputs(d)).toThrow("workers.dev");
   cfg("https://other-name.acme.workers.dev");
   expect(() => outputs(d)).toThrow("workers.dev");
+  cfg("https://rogue-skills.workers.dev");
+  expect(() => outputs(d)).toThrow("workers.dev");
+});
+
+test("cf config: a custom-domain siteUrl is declared on the Worker and workers.dev stays on", () => {
+  const d = copyRepo();
+  const yaml = readFileSync(join(ROOT, "rogue.registry.yaml"), "utf8");
+  const cfg = (url: string, y = yaml) => writeFileSync(join(d, "rogue.registry.yaml"), y.replace(/siteUrl: .*/, `siteUrl: ${url}`));
+  cfg("https://skills.example.com");
+  const cf = outputs(d)["cloudflare.config.ts"]!;
+  expect(cf).toContain('name: "rogue-skills",');
+  expect(cf).toContain('domains: ["skills.example.com"],');
+  expect(cf).toContain("workersDev: true,");
+  expect(cf).toContain("previewUrls: false,");
+  expect(cf).not.toContain("routes");
+  expect(registryIndex(loadConfig(d), loadPlugins(d)).site).toBe("https://skills.example.com");
+  for (const bad of ["http://skills.example.com", "https://skills.example.com/", "https://skills.example.com/rogue", "https://skills.example.com:8443", "https://Skills.example.com", "https://localhost", "https://192.0.2.10", "not a url"]) {
+    cfg(bad);
+    expect(() => outputs(d)).toThrow("siteUrl");
+  }
+  cfg("https://skills.example.com", yaml.replace(/cloudflare:\n  worker: .*\n/, ""));
+  expect(() => outputs(d)).toThrow("cloudflare.worker");
 });
 
 test("website: a page per plugin and skill, install commands, escaped HTML, configurable domain", () => {

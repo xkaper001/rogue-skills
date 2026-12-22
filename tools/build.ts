@@ -83,18 +83,39 @@ export function registryIndex(c: RegistryConfig, ps: Plugin[], generated = new D
   };
 }
 
-/** Cloudflare Worker with static assets only (no script), served on its workers.dev address. Deployed with the cf CLI. */
+/**
+ * Cloudflare Worker with static assets only (no script). Deployed with the cf CLI.
+ * siteUrl is either the Worker's own workers.dev address, or a custom domain that the deploy
+ * attaches to the Worker (declared in `domains`, so a deploy never drops it). The workers.dev
+ * address stays on in both cases.
+ */
 export function cloudflareWorker(c: RegistryConfig) {
+  const host = siteHost(c.siteUrl);
+  const workersDevHost = host.endsWith(".workers.dev");
+  if (!workersDevHost && !c.cloudflare?.worker) throw new Error(`set cloudflare.worker in rogue.registry.yaml when siteUrl is a custom domain (got ${c.siteUrl})`);
   const name = c.cloudflare?.worker ?? "rogue-skills";
-  const host = new URL(c.siteUrl).host;
-  if (!host.endsWith(".workers.dev") || host.split(".")[0] !== name) throw new Error(`siteUrl must be https://${name}.<account-subdomain>.workers.dev (got ${c.siteUrl})`);
+  if (workersDevHost && (host.split(".").length !== 4 || host.split(".")[0] !== name))
+    throw new Error(`a workers.dev siteUrl must be https://${name}.<account-subdomain>.workers.dev (got ${c.siteUrl})`);
   return {
     name,
     compatibilityDate: "2026-12-07",
+    domains: workersDevHost ? [] : [host],
     workersDev: true,
     previewUrls: false,
     assets: { htmlHandling: "auto-trailing-slash", notFoundHandling: "404-page" },
   };
+}
+
+/** The hostname of siteUrl, which must be a bare https origin: no path, port, query or trailing slash. */
+export function siteHost(siteUrl: string) {
+  let u: URL;
+  try { u = new URL(siteUrl); } catch { throw new Error(`siteUrl is not a URL (got ${siteUrl})`); }
+  if (u.protocol !== "https:" || u.port || u.username || u.password || u.search || u.hash || siteUrl !== u.origin)
+    throw new Error(`siteUrl must be a bare https origin such as https://skills.example.com, with no path or trailing slash (got ${siteUrl})`);
+  const host = u.hostname;
+  if (!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9]$/.test(host))
+    throw new Error(`siteUrl must use a public DNS hostname (got ${siteUrl})`);
+  return host;
 }
 
 /** Where cf build (via the Wrangler bundler) takes the static assets from. tools/site.ts writes them. */
@@ -105,14 +126,14 @@ const ts = JSON.stringify;
 /** cloudflare.config.ts, in the same shape `cf migrate` writes. */
 export function cloudflareConfigTs(c: RegistryConfig) {
   const w = cloudflareWorker(c);
-  return `// ${GENERATED_NOTE} Worker name comes from rogue.registry.yaml.
+  return `// ${GENERATED_NOTE} Worker name and custom domain come from rogue.registry.yaml.
 import { defineConfig } from "cf/config";
 
 export default defineConfig({
 \tworker: {
 \t\tname: ${ts(w.name)},
 \t\tcompatibilityDate: ${ts(w.compatibilityDate)},
-\t\tworkersDev: ${w.workersDev},
+${w.domains.length ? `\t\tdomains: [${w.domains.map(ts).join(", ")}],\n` : ""}\t\tworkersDev: ${w.workersDev},
 \t\tpreviewUrls: ${w.previewUrls},
 \t\tassets: {
 \t\t\thtmlHandling: ${ts(w.assets.htmlHandling)},
