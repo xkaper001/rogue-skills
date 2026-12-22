@@ -136,6 +136,7 @@ Try it locally with `bun run dev` (builds the site, then `cf dev`). A manual dep
 | `bun test` | lint rules, index hashes, signing, website output |
 | CI `validate.yml` | the above, plus `claude plugin validate`, `npx skills add --list`, a Codex marketplace load, and `cf deploy --dry-run` |
 
+
 ## Licence
 
 Apache-2.0. See [SECURITY.md](SECURITY.md) for disclosure and takedown requests.
